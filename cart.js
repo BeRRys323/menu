@@ -13,6 +13,20 @@ if (/^\d+$/.test(PIXEL_ID)) {
 }
 function track(name, data){ if (window.fbq) fbq('track', name, data || {}); }
 
+
+/* إصلاح أخطاء الصفحة */
+document.querySelectorAll('style').forEach(function(st){
+  st.textContent = st.textContent.replace(/var\(\u2013/g,'var(--').replace(/[\u2018\u2019]/g,"'");
+});
+(function(){
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, bad = [];
+  while ((n = w.nextNode())) if (n.nodeValue.trim() === '```') bad.push(n);
+  bad.forEach(function(t){ t.nodeValue = ''; });
+  document.querySelectorAll('h3').forEach(function(h){
+    if (h.textContent.indexOf('الأهرامات') !== -1) h.parentNode.parentNode.classList.add('section');
+  });
+})();
+
 var cart = [];
 try { cart = JSON.parse(localStorage.getItem('berrysCart')) || []; } catch(e) {}
 function save(){ try { localStorage.setItem('berrysCart', JSON.stringify(cart)); } catch(e) {} }
