@@ -1380,5 +1380,91 @@ background:#F0EAD8 !important;
 </script>
 <script src="cart.js"></script>
   
+<!-- Berry's premium cream / beige / chocolate storefront theme -->
+<style id="berrys-storefront-theme">
+:root{
+ --cream:#F7F2EA;--dark:#38251D;--olive:#5A3829;--olive-mid:#704A36;
+ --gold:#B58A5A;--gold-light:#C9A77C;--gold-pale:#E5D2B8;
+ --warm-white:#FFFCF7;--text-muted:#8B7768;--card-bg:#FFFCF7;
+ --border:rgba(112,74,54,.18);
+}
+html{scroll-padding-top:82px}
+body{background:#F7F2EA!important;color:#38251D!important}
+.hero{
+ min-height:76vh!important;padding:58px 20px 72px!important;
+ background:radial-gradient(ellipse 75% 60% at 50% 0%,#E9DCCB 0%,transparent 72%),linear-gradient(145deg,#FBF8F2,#EFE4D6)!important;
+ color:#38251D!important
+}
+.hero-ornament,.hero-ornament:before{border-color:rgba(112,74,54,.12)!important}
+.logo-circle{
+ width:178px!important;height:178px!important;margin-bottom:30px!important;
+ background:radial-gradient(circle at 35% 30%,#FFFCF7,#DCC5A8)!important;
+ border:1px solid rgba(112,74,54,.22)!important;
+ box-shadow:0 18px 55px rgba(67,43,30,.13)!important
+}
+.logo-circle .brand{color:#4B2F23!important;font-size:42px!important}
+.logo-circle .tagline-en{color:#896C56!important;letter-spacing:2.5px!important}
+.hero-title{color:#4B2F23!important;font-family:'Tajawal',sans-serif!important;font-weight:700!important}
+.hero-sub{color:#806A59!important;letter-spacing:.5px!important}
+.hero-divider,.section-line{background:linear-gradient(90deg,transparent,#B58A5A,transparent)!important}
+.hero-pill{background:rgba(255,252,247,.72)!important;border:1px solid rgba(112,74,54,.18)!important;color:#704A36!important}
+.nav{background:rgba(255,252,247,.96)!important;border-bottom:1px solid rgba(112,74,54,.16)!important;box-shadow:0 5px 22px rgba(60,39,27,.06)!important}
+.nav-btn{color:#806A59!important}
+.nav-btn:hover,.nav-btn.active{background:#EFE3D5!important;border-color:#D8C2A8!important;color:#4B2F23!important}
+.section{max-width:1180px!important;padding:66px 22px 38px!important}
+.section-header{margin-bottom:34px!important}
+.section-label{color:#A77B4F!important}
+.section-title{color:#4B2F23!important;font-family:'Tajawal',sans-serif!important;font-weight:700!important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(245px,1fr))!important;gap:22px!important}
+.card{background:#FFFCF7!important;border:1px solid rgba(112,74,54,.12)!important;border-radius:18px!important;box-shadow:0 8px 28px rgba(63,43,30,.08)!important;color:#38251D!important}
+.card:hover{transform:translateY(-4px)!important;box-shadow:0 16px 38px rgba(63,43,30,.14)!important}
+.card-ph{background:linear-gradient(135deg,#F0E5D8,#E2D0BC)!important}
+.card-body{padding:18px!important}
+.card-name{color:#432B20!important;font-size:18px!important}
+.card .tag{background:#F1E8DE!important;border:1px solid #E1D0BE!important;color:#76533E!important}
+.card .price-val{color:#704A36!important}
+.card .price-label,.card .price-unit{color:#8B7768!important}
+.card-divider{background:rgba(112,74,54,.16)!important}
+.order-btn,.order-btn:hover{background:#5A3829!important;color:#FFFCF7!important}
+.order-btn-wa{background:#80624B!important;color:#fff!important}
+.features{max-width:1000px!important;margin:34px auto 10px!important;gap:14px!important}
+.feature-item{background:#FFFCF7!important;border:1px solid rgba(112,74,54,.14)!important;box-shadow:0 6px 20px rgba(63,43,30,.04)!important}
+.feature-title{color:#4B2F23!important}.feature-sub{color:#8B7768!important}
+.event-size-box{background:#F4EBE1!important;border-color:#E1D0BE!important}
+.event-size-box .sz{color:#4B2F23!important}.event-size-box .pr{color:#806A59!important}
+.candy-table{background:#FFFCF7!important}.candy-table th{background:#5A3829!important;color:#fff!important}
+.candy-table td{color:#4B2F23!important}.candy-table tr:nth-child(even){background:#F4EBE1!important}
+.footer{background:#38251D!important;border-top:1px solid rgba(229,210,184,.2)!important}
+.footer-brand{color:#E5D2B8!important}.footer-tagline,.footer-note{color:#C3AC96!important}
+.footer-ig,.footer-wa{border-color:rgba(229,210,184,.3)!important}
+.bk-add{background:#A77B4F!important;color:#fff!important}
+.bk-bar{background:#5A3829!important;color:#fff!important;box-shadow:0 8px 26px rgba(56,37,29,.25)!important}
+.bk-box{background:#FFFCF7!important;color:#38251D!important}.bk-box h3{color:#4B2F23!important}
+.bk-q{border-color:#C9A77C!important;color:#4B2F23!important}
+.bk-box input:not([type=checkbox]),.bk-box select,.bk-box textarea,.card select.bk-flavor{border-color:#D8C2A8!important;background:#fff!important;color:#38251D!important}
+.bk-main{background:#5A3829!important;color:#fff!important}.bk-x{color:#704A36!important}
+@media(max-width:640px){
+ .hero{min-height:68vh!important;padding:48px 16px 56px!important}
+ .logo-circle{width:150px!important;height:150px!important}.logo-circle .brand{font-size:36px!important}
+ .section{padding:48px 13px 28px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+ .card{border-radius:14px!important}
+ .card-ph,.slider-container,.card-ph .slider-container{height:155px!important}
+ .card-body{padding:12px!important}.card-name{font-size:15px!important;margin-bottom:8px!important}
+ .card .price-val{font-size:13px!important}.card .price-label{font-size:11px!important}
+ .card .tag{font-size:10px!important;padding:3px 7px!important}
+ .btn-row{flex-direction:column!important;gap:6px!important}
+ .order-btn,.order-btn-wa{padding:10px 5px!important;font-size:12px!important}
+ .features{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:0 12px!important;gap:8px!important}
+ .feature-item{padding:16px 6px!important}.feature-icon{font-size:23px!important;margin-bottom:7px!important}
+ .feature-title{font-size:12px!important}.feature-sub{font-size:10px!important}
+ .event-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .wa-float,.ig-float{width:50px!important;height:50px!important;bottom:18px!important}
+ .ig-float{left:78px!important}.wa-float{left:18px!important}
+ .bk-bar{bottom:78px!important;left:12px!important;right:12px!important}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr!important}.card-ph,.slider-container,.card-ph .slider-container{height:210px!important}}
+</style>
+
 </body>
 </html>
