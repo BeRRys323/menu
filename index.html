@@ -1345,7 +1345,7 @@ function money(n){return Math.round(n).toLocaleString('en-US')+' د.ع';}
 function add(name,price,qty){if(window.berrysAddItem)window.berrysAddItem(name,price,qty||1);}
 function button(body,fn){var b=document.createElement('button');b.type='button';b.className='bk-card-add';b.textContent='أضف للسلة';b.onclick=function(){fn(b);};body.appendChild(b);}
 document.querySelectorAll('.section .card').forEach(function(card){
-if(card.closest('#sec-candy')||card.closest('#sec-events'))return;
+if(card.closest('#sec-candy')||card.closest('#sec-events')||card.closest('#sec-layer'))return;
 var body=card.querySelector('.card-body'),nameEl=body&&body.querySelector('.card-name');if(!body||!nameEl)return;
 var rows=[].slice.call(body.querySelectorAll('.price-row')).filter(function(r){return r.querySelector('.price-val')&&r.querySelector('.price-label');});
 if(!rows.length)return;
