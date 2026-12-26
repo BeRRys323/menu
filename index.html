@@ -1338,34 +1338,74 @@ p,.hero-sub,.hero-pill,.nav-btn,.section-label,.price-label,.price-val,.tag,.fea
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
 </script>
-<script src="cart.js"></script>
-<script id="berrys-requested-updates-script">
+<script id="berrys-order-system-v2">
 (function(){
+'use strict';
+var PHONE='9647777780270', KEY='berrysCart';
+var cart=[];try{cart=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){}
 function money(n){return Math.round(n).toLocaleString('en-US')+' د.ع';}
-function add(name,price,qty){if(window.berrysAddItem)window.berrysAddItem(name,price,qty||1);}
-function button(body,fn){var b=document.createElement('button');b.type='button';b.className='bk-card-add';b.textContent='أضف للسلة';b.onclick=function(){fn(b);};body.appendChild(b);}
-document.querySelectorAll('.section .card').forEach(function(card){
-if(card.closest('#sec-candy')||card.closest('#sec-events')||card.closest('#sec-layer'))return;
-var body=card.querySelector('.card-body'),nameEl=body&&body.querySelector('.card-name');if(!body||!nameEl)return;
-var rows=[].slice.call(body.querySelectorAll('.price-row')).filter(function(r){return r.querySelector('.price-val')&&r.querySelector('.price-label');});
-if(!rows.length)return;
-var variants=rows.map(function(r){return{price:parseInt(r.querySelector('.price-val').textContent.replace(/[^0-9]/g,''),10)||0,label:r.querySelector('.price-label').textContent.trim()};}).filter(function(v){return v.price>0;});
-if(!variants.length)return;
-var size=document.createElement('select');size.className='bk-option-select';variants.forEach(function(v,i){var o=document.createElement('option');o.value=i;o.textContent=v.label+' — '+money(v.price);size.appendChild(o);});
-var tags=[].slice.call(body.querySelectorAll('.card-tags .tag')).map(function(t){return t.textContent.trim();});
-var flavor=null;if(tags.length){flavor=document.createElement('select');flavor.className='bk-option-select';flavor.innerHTML='<option value="">اختار النكهة</option>';tags.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;flavor.appendChild(o);});}
-body.appendChild(size);if(flavor)body.appendChild(flavor);
-button(body,function(b){if(flavor&&!flavor.value){alert('اختار النكهة أولاً');return;}var v=variants[Number(size.value)||0];add(nameEl.textContent.trim()+(flavor?' — '+flavor.value:'')+' — '+v.label,v.price,1);b.textContent='✓ انضاف للسلة';setTimeout(function(){b.textContent='أضف للسلة';},1000);});
-});
-var layer=document.querySelector('#sec-layer .card .card-body');
-if(layer){var flavor=document.createElement('select');flavor.className='bk-option-select';flavor.innerHTML='<option value="">اختار النكهة</option>';[].slice.call(layer.querySelectorAll('.card-tags .tag')).forEach(function(t){var o=document.createElement('option');o.value=t.textContent.trim();o.textContent=t.textContent.trim();flavor.appendChild(o);});
-var size=document.createElement('select');size.className='bk-option-select';size.innerHTML='<option value="5000">قطعة واحدة — 5,000 د.ع</option><option value="23000">5 قطع — 23,000 د.ع</option>';
-layer.appendChild(flavor);layer.appendChild(size);button(layer,function(b){if(!flavor.value){alert('اختار النكهة أولاً');return;}add('لاير كيك — '+flavor.value+' — '+size.options[size.selectedIndex].text,Number(size.value),1);b.textContent='✓ انضاف للسلة';setTimeout(function(){b.textContent='أضف للسلة';},1000);});}
-var event=document.querySelector('#sec-events .card .card-body');
-if(event){var size=document.createElement('select');size.className='bk-option-select';[].slice.call(event.querySelectorAll('.event-size-box')).forEach(function(x){var label=x.querySelector('.sz').textContent.trim(),price=parseInt(x.querySelector('.pr').textContent.replace(/[^0-9]/g,''),10)||0,o=document.createElement('option');o.value=price;o.textContent=label+' — '+money(price);size.appendChild(o);});event.appendChild(size);button(event,function(b){add('الكيكة الإيطالية — '+size.options[size.selectedIndex].text,Number(size.value),1);b.textContent='✓ انضاف للسلة';setTimeout(function(){b.textContent='أضف للسلة';},1000);});}
-var table=document.querySelector('#sec-candy .candy-table');
-if(table){var head=table.querySelector('thead tr'),th=document.createElement('th');th.textContent='الكمية';head.appendChild(th);
-[].slice.call(table.querySelectorAll('tbody tr')).forEach(function(row){var cells=row.querySelectorAll('td');if(cells.length!==3)return;var name=cells[0].textContent.trim(),pack=cells[1].textContent.trim(),price=parseInt(cells[2].textContent.replace(/[^0-9]/g,''),10)||0,td=document.createElement('td'),qty=document.createElement('input'),b=document.createElement('button');qty.type='number';qty.min='0';qty.step='1';qty.value='0';qty.className='bk-table-qty';qty.setAttribute('aria-label','الكمية');b.type='button';b.className='bk-table-add';b.textContent='أضف للسلة';b.onclick=function(){var n=Math.max(0,parseInt(qty.value,10)||0);if(!n){alert('حدد الكمية أولاً');return;}add('كاندي بار — '+name+' ('+pack+')',price,n);qty.value='0';b.textContent='✓ انضاف';setTimeout(function(){b.textContent='أضف للسلة';},1000);};td.appendChild(qty);td.appendChild(document.createTextNode(' '));td.appendChild(b);row.appendChild(td);});}
+function digits(s){return parseInt(String(s||'').replace(/[^\d]/g,''),10)||0;}
+function node(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(e){}}
+function subtotal(){return cart.reduce(function(s,x){return s+x.price*x.qty;},0);}
+function discount(){return subtotal()>100000?Math.round(subtotal()*.07):0;}
+function add(name,price,qty){
+ price=Number(price)||0;qty=Math.max(1,Number(qty)||1);if(!price)return;
+ var old=cart.find(function(x){return x.name===name&&x.price===price;});
+ if(old)old.qty+=qty;else cart.push({name:name,price:price,qty:qty});
+ refresh();
+}
+var css=node('style');
+css.textContent='.bk-bar{position:fixed;bottom:22px;left:14px;right:14px;max-width:460px;margin:auto;z-index:1500;background:#5A3829;color:#fff;border:0;border-radius:30px;padding:15px;font:700 16px Tajawal;cursor:pointer;box-shadow:0 8px 26px rgba(56,37,29,.25)}.bk-back{position:fixed;inset:0;background:rgba(25,17,12,.62);z-index:3000;display:flex;align-items:flex-end;justify-content:center}.bk-box{background:#FFFCF7;color:#38251D;width:100%;max-width:540px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;font-family:Tajawal}.bk-box h3{font-size:22px;margin:0 0 14px;color:#4B2F23}.bk-line{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #e5dcc3}.bk-line span:first-child{flex:1;font-size:15px}.bk-q{width:32px;height:32px;border-radius:50%;border:1px solid #C9A77C;background:#fff;color:#4B2F23;font-size:18px}.bk-box label{display:block;font-size:15px;font-weight:700;margin-top:10px}.bk-box input,.bk-box select,.bk-box textarea{width:100%;padding:11px;border:1px solid #D8C2A8;border-radius:10px;font:15px Tajawal;background:#fff;color:#38251D;margin-top:5px}.bk-main{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#5A3829;color:#fff;font:700 16px Tajawal;cursor:pointer}.bk-x{background:none;border:0;color:#704A36;font:15px Tajawal;margin-top:10px;width:100%;padding:10px}.bk-totals{background:#F4EBE1;border-radius:12px;padding:12px;margin-top:14px;line-height:2}.bk-product-options{display:grid;gap:8px;margin-top:12px}.bk-product-options select{width:100%;padding:11px;border:1px solid #D8C2A8;border-radius:10px;background:#fff;color:#38251D;font:15px Tajawal}.bk-add-one{width:100%;display:block;margin-top:12px;padding:13px;border:0;border-radius:11px;background:#5A3829;color:#fff;font:700 16px Tajawal;cursor:pointer}.bk-add-one:active{transform:scale(.99)}.bk-candy-cell{min-width:160px}.bk-candy-cell input{width:58px;padding:7px;border:1px solid #D8C2A8;border-radius:8px;text-align:center;font:15px Tajawal}.bk-candy-cell button{padding:8px 11px;border:0;border-radius:8px;background:#5A3829;color:white;font:700 13px Tajawal}';
+document.head.appendChild(css);
+var bar=node('button','bk-bar');bar.type='button';bar.style.display='none';document.body.appendChild(bar);
+function refresh(){var count=cart.reduce(function(s,x){return s+x.qty;},0),ship=5000,total=subtotal()-discount()+ship;bar.style.display=count?'block':'none';bar.textContent='🛒 السلة ('+count+') — '+money(total);save();}
+var overlay=null;
+function close(){if(overlay){overlay.remove();overlay=null;}}
+function modal(title){close();overlay=node('div','bk-back');var box=node('div','bk-box');box.appendChild(node('h3','',title));overlay.addEventListener('click',function(e){if(e.target===overlay)close();});overlay.appendChild(box);document.body.appendChild(overlay);return box;}
+function totals(parent,ship){var d=node('div','bk-totals');d.appendChild(node('div','', 'مجموع المنتجات: '+money(subtotal())));if(discount())d.appendChild(node('div','', 'خصم 7%: − '+money(discount())));d.appendChild(node('div','', 'التوصيل داخل كربلاء: '+money(ship)));d.appendChild(node('strong','', 'الإجمالي: '+money(subtotal()-discount()+ship)));parent.appendChild(d);}
+function closeButton(p){var b=node('button','bk-x','إغلاق');b.type='button';b.onclick=close;p.appendChild(b);}
+function showCart(){
+ if(!cart.length)return;var m=modal('سلة مشتريات Berry’s');
+ cart.forEach(function(item,i){var row=node('div','bk-line');row.appendChild(node('span','',item.name+' — '+money(item.price*item.qty)));
+ var minus=node('button','bk-q','−');minus.type='button';minus.onclick=function(){item.qty--;if(item.qty<=0)cart.splice(i,1);refresh();showCart();};
+ row.appendChild(minus);row.appendChild(node('b','',String(item.qty)));
+ var plus=node('button','bk-q','+');plus.type='button';plus.onclick=function(){item.qty++;refresh();showCart();};row.appendChild(plus);m.appendChild(row);});
+ totals(m,5000);var go=node('button','bk-main','إكمال الطلب');go.type='button';go.onclick=showCheckout;m.appendChild(go);closeButton(m);
+}
+function showCheckout(){
+ var m=modal('معلومات التوصيل والطلب'),f=node('form'),today=new Date().toISOString().slice(0,10);
+ f.innerHTML='<label>الاسم<input name="name" required></label><label>رقم الهاتف<input name="phone" type="tel" required></label><label>طريقة الاستلام<select name="type"><option value="delivery">توصيل داخل كربلاء (+5,000 د.ع)</option><option value="pickup">استلام شخصي</option></select></label><label class="bk-address">المنطقة / العنوان داخل كربلاء<input name="address" required placeholder="اكتب المنطقة وأقرب نقطة دالة"></label><label>تاريخ الاستلام<input name="date" type="date" min="'+today+'" required></label><label>وقت الاستلام<input name="time" type="time" required></label><label>ملاحظات<textarea name="note" rows="2"></textarea></label><button class="bk-main" type="submit">متابعة إلى واتساب</button>';
+ var ship=5000;function updateTotals(){var old=f.querySelector('.bk-totals');if(old)old.remove();totals(f,ship);}
+ f.elements.type.onchange=function(){ship=this.value==='delivery'?5000:0;f.querySelector('.bk-address').style.display=ship?'block':'none';f.elements.address.required=!!ship;updateTotals();};updateTotals();
+ f.onsubmit=function(e){e.preventDefault();var v=function(k){return f.elements[k].value;},lines=cart.map(function(x){return '• '+x.name+' × '+x.qty+' = '+money(x.price*x.qty);}),disc=discount(),total=subtotal()-disc+ship;
+ var msg=['طلب جديد من Berry’s 🍰',''].concat(lines,['','مجموع المنتجات: '+money(subtotal()),disc?'خصم 7%: − '+money(disc):'لا يوجد خصم','التوصيل: '+money(ship),'الإجمالي النهائي: '+money(total),'','الاسم: '+v('name'),'الهاتف: '+v('phone'),'الاستلام: '+(ship?'توصيل داخل كربلاء':'استلام شخصي'),ship?'العنوان: '+v('address'):'','الموعد: '+v('date')+' الساعة '+v('time'),v('note')?'ملاحظات: '+v('note'):'']).join('\n');
+ var done=modal('إرسال الطلب إلى واتساب');done.appendChild(node('p','', 'اضغط الزر أدناه لفتح واتساب وإرسال تفاصيل طلبك.'));var link=node('a','bk-main','فتح واتساب');link.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);link.target='_blank';link.rel='noopener';link.style.cssText='display:block;text-align:center;text-decoration:none';done.appendChild(link);closeButton(done);
+ };m.appendChild(f);closeButton(m);
+}
+bar.onclick=showCart;
+function addButton(body,label,handler){var b=node('button','bk-add-one','أضف للسلة');b.type='button';b.addEventListener('click',function(){handler(b);});body.appendChild(b);}
+function setupProductCards(){
+ document.querySelectorAll('.section .card').forEach(function(card){
+  if(card.closest('#sec-candy')||card.closest('#sec-events'))return;
+  var body=card.querySelector('.card-body'),nameEl=body&&body.querySelector('.card-name');if(!body||!nameEl||body.dataset.orderReady)return;
+  body.dataset.orderReady='1';var rows=Array.from(body.querySelectorAll('.price-row')).map(function(r){return{label:(r.querySelector('.price-label')||{}).textContent.trim(),price:digits((r.querySelector('.price-val')||{}).textContent)};}).filter(function(x){return x.price>0;});
+  if(!rows.length)return;
+  var tags=Array.from(body.querySelectorAll('.card-tags .tag')).map(function(t){return t.textContent.trim();}).filter(Boolean);
+  var controls=node('div','bk-product-options'),size=node('select'),flavor=tags.length?node('select'):null;
+  size.setAttribute('aria-label','اختيار الحجم والعدد');rows.forEach(function(v){var o=node('option','',v.label+' — '+money(v.price));o.value=String(v.price);size.appendChild(o);});
+  if(flavor){flavor.setAttribute('aria-label','اختيار النكهة');var first=node('option','','اختار النكهة');first.value='';flavor.appendChild(first);tags.forEach(function(t){var o=node('option','',t);o.value=t;flavor.appendChild(o);});}
+  controls.appendChild(size);if(flavor)controls.appendChild(flavor);body.appendChild(controls);
+  addButton(body,'أضف للسلة',function(b){if(flavor&&!flavor.value){alert('اختار النكهة أولاً');return;}var label=rows.find(function(x){return x.price===Number(size.value);}).label;add(nameEl.textContent.trim()+(flavor?' — '+flavor.value:'')+' — '+label,Number(size.value),1);b.textContent='✓ انضاف للسلة';refresh();setTimeout(function(){b.textContent='أضف للسلة';},1000);});
+ });
+}
+function setupEvent(){var card=document.querySelector('#sec-events .card'),body=card&&card.querySelector('.card-body');if(!body||body.dataset.orderReady)return;body.dataset.orderReady='1';var choices=Array.from(body.querySelectorAll('.event-size-box')).map(function(x){return{label:x.querySelector('.sz').textContent.trim(),price:digits(x.querySelector('.pr').textContent)};}).filter(function(x){return x.price>0;});if(!choices.length)return;var select=node('select','bk-event-select');choices.forEach(function(x){var o=node('option','',x.label+' — '+money(x.price));o.value=String(x.price);select.appendChild(o);});body.appendChild(select);addButton(body,'أضف للسلة',function(b){var c=choices.find(function(x){return x.price===Number(select.value);});add('الكيكة الإيطالية — '+c.label,c.price,1);b.textContent='✓ انضاف للسلة';refresh();setTimeout(function(){b.textContent='أضف للسلة';},1000);});}
+function setupCandy(){var table=document.querySelector('#sec-candy .candy-table');if(!table||table.dataset.orderReady)return;table.dataset.orderReady='1';var head=table.querySelector('thead tr');if(head){var th=node('th','','الكمية والإضافة');head.appendChild(th);}Array.from(table.querySelectorAll('tbody tr')).forEach(function(row){var cells=row.querySelectorAll('td');if(cells.length!==3)return;var name=cells[0].textContent.trim(),pack=cells[1].textContent.trim(),price=digits(cells[2].textContent),td=node('td','bk-candy-cell'),qty=node('input');qty.type='number';qty.min='0';qty.step='1';qty.value='1';qty.setAttribute('aria-label','الكمية');var b=node('button','','أضف للسلة');b.type='button';b.onclick=function(){var n=Math.max(1,parseInt(qty.value,10)||1);add('كاندي بار — '+name+' ('+pack+')',price,n);b.textContent='✓ انضاف';refresh();setTimeout(function(){b.textContent='أضف للسلة';},900);};td.appendChild(qty);td.appendChild(b);row.appendChild(td);});}
+function init(){
+ document.querySelectorAll('.card .btn-row').forEach(function(x){x.remove();});
+ setupProductCards();setupEvent();setupCandy();refresh();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
   
