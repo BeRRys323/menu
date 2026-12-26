@@ -528,7 +528,7 @@ p,.hero-sub,.hero-pill,.nav-btn,.section-label,.price-label,.price-val,.tag,.fea
 <div id="sec-christmas" class="section christmas-section">
   <div class="section-header reveal">
     <div class="section-label">◆ Berry's Christmas Collection ◆</div>
-    <h2 class="section-title">🎄 كوكيز الكرسمس</h2>
+    <h2 class="section-title">🎄 عروض الكرسمس</h2>
     <div class="section-line"></div>
   </div>
   <div class="grid">
@@ -565,6 +565,18 @@ p,.hero-sub,.hero-pill,.nav-btn,.section-label,.price-label,.price-val,.tag,.fea
         <div class="card-divider"></div>
         <div class="price-row"><span class="price-val">13,000 <span class="price-unit">دع</span></span><span class="price-label">6 قطع</span></div>
         <div class="price-row"><span class="price-val">22,000 <span class="price-unit">دع</span></span><span class="price-label">12 قطعة</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal christmas-hot-chocolate-card">
+      <div class="card-ph christmas-hot-chocolate-photo" role="img" aria-label="كرات هوت جوكليت">
+        <span aria-hidden="true" style="font-size:104px;filter:drop-shadow(0 8px 8px #4b251f55)">☕</span>
+        <span style="position:absolute;bottom:14px;background:#fff8ee;color:#6b392e;padding:6px 14px;border-radius:20px;font-size:14px;font-weight:700">Christmas Special</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">كرات هوت جوكليت</div>
+        <div class="card-divider"></div>
+        <div class="price-row"><span class="price-val">11,000 <span class="price-unit">دع</span></span><span class="price-label">6 قطع</span></div>
       </div>
     </div>
     <div class="card reveal christmas-glass-card">
@@ -1573,6 +1585,15 @@ body{background:#F7F2EA!important;color:#38251D!important}
 .christmas-donut-photo,.christmas-cupcake-photo{position:relative;overflow:hidden;background:#f3e9dd}
 .christmas-donut-photo img,.christmas-cupcake-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .christmas-cupcake-card .price-row,.christmas-donut-card .price-row{direction:rtl}
+</style>
+<style id="christmas-cards-visibility-fix">
+#sec-christmas{display:block!important;visibility:visible!important}
+#sec-christmas .grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:22px!important}
+#sec-christmas .card{display:flex!important;flex-direction:column!important;visibility:visible!important;opacity:1!important}
+#sec-christmas .card-ph{height:260px!important;min-height:260px!important}
+#sec-christmas .christmas-hot-chocolate-photo{position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#e7c5a2,#6b392e)!important}
+#sec-christmas .christmas-hot-chocolate-photo span{line-height:1}
+@media(max-width:640px){#sec-christmas .grid{grid-template-columns:1fr!important}#sec-christmas .card-ph{height:300px!important}}
 </style>
 </body>
 </html>
