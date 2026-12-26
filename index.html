@@ -545,7 +545,18 @@ p,.hero-sub,.hero-pill,.nav-btn,.section-label,.price-label,.price-val,.tag,.fea
         <div class="price-row"><span class="price-val">25,000 <span class="price-unit">دع</span></span><span class="price-label">15 قطعة + 8 أكياس كريمة + سبرنكلز</span></div>
       </div>
     </div>
-<div class="card reveal christmas-glass-card">
+<div class="card reveal christmas-donut-card">
+      <div class="card-ph christmas-donut-photo">
+        <div class="donut-placeholder" aria-label="ميني دونات الكرسمس">🍩</div>
+        <span class="trendna-mark">ترندنا ✦</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">ميني دونات الكرسمس</div>
+        <div class="card-divider"></div>
+        <div class="price-row"><span class="price-val">20,000 <span class="price-unit">دع</span></span><span class="price-label">15 قطعة</span></div>
+      </div>
+    </div>
+    <div class="card reveal christmas-glass-card">
       <div class="card-ph christmas-glass-photo"><img src="Photo .jpeg" alt="كيك الكلاصات بألوان الكرسمس" style="width:100%;height:100%;object-fit:cover;"><span class="trendna-mark">ترندنا ✦</span><span class="christmas-glass-stamp">🎄 ❤️ 💚</span></div>
       <div class="card-body">
         <div class="card-name">كيك الكلاصات</div>
@@ -1426,7 +1437,7 @@ function setupProductCards(){
   addButton(body,'أضف للسلة',function(b){if(flavor&&!flavor.value){alert('اختار النكهة أولاً');return;}var label=rows.find(function(x){return x.price===Number(size.value);}).label;add(nameEl.textContent.trim()+(flavor?' — '+flavor.value:'')+' — '+label,Number(size.value),1);b.textContent='✓ انضاف للسلة';refresh();setTimeout(function(){b.textContent='أضف للسلة';},1000);});
  });
 }
-function setupEvent(){var card=document.querySelector('#sec-events .card'),body=card&&card.querySelector('.card-body');if(!body||body.dataset.eventReady)return;body.dataset.eventReady='1';var choices=Array.from(body.querySelectorAll('.event-size-box')).map(function(x){return{label:x.querySelector('.sz').textContent.trim(),price:digits(x.querySelector('.pr').textContent)};}).filter(function(x){return x.price>0;});if(!choices.length)return;var wrap=node('div','bk-event-choices');wrap.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:18px 0';var selected=choices[0];var btns=[];choices.forEach(function(x){var b=node('button','bk-event-choice',x.label+'\\n'+money(x.price));b.type='button';b.style.cssText='white-space:pre-line;padding:15px 8px;border:1px solid #C9A77C;border-radius:13px;background:#fff;color:#4B2F23;font:700 16px Tajawal;cursor:pointer';b.onclick=function(){selected=x;btns.forEach(function(z){z.style.background=z===b?'#5A3829':'#fff';z.style.color=z===b?'#fff':'#4B2F23';});};btns.push(b);wrap.appendChild(b);});body.appendChild(wrap);btns[0].click();addButton(body,'أضف للسلة',function(b){add('الكيكة الإيطالية — '+selected.label,selected.price,1);b.textContent='✓ انضاف للسلة';refresh();setTimeout(function(){b.textContent='أضف للسلة';},1000);});}
+function setupEvent(){var card=document.querySelector('#sec-events .card'),body=card&&card.querySelector('.card-body');if(!body||body.dataset.eventReady)return;body.dataset.eventReady='1';var choices=Array.from(body.querySelectorAll('.event-size-box')).map(function(x){return{el:x,label:x.querySelector('.sz').textContent.trim(),price:digits(x.querySelector('.pr').textContent)};}).filter(function(x){return x.price>0;});if(!choices.length)return;var selected=choices[0];choices.forEach(function(x){x.el.setAttribute('role','button');x.el.setAttribute('tabindex','0');x.el.style.cursor='pointer';x.el.addEventListener('click',function(){selected=x;choices.forEach(function(y){y.el.style.background=y===x?'#5A3829':'rgba(74,74,42,0.1)';y.el.style.color=y===x?'#fff':'';});});x.el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();x.el.click();}});});choices[0].el.click();addButton(body,'أضف للسلة',function(b){add('الكيكة الإيطالية — '+selected.label,selected.price,1);b.textContent='✓ انضاف للسلة';refresh();setTimeout(function(){b.textContent='أضف للسلة';},1000);});}
 function setupGlasses(){Array.from(document.querySelectorAll('#sec-layer .card, #sec-cookies .card, .section .card')).filter(function(c){var n=c.querySelector('.card-name');return n&&n.textContent.trim()==='كيك الكلاصات';}).forEach(function(card){var body=card.querySelector('.card-body');if(!body||body.dataset.glassReady)return;body.dataset.glassReady='1';var controls=node('div','bk-product-options'),extra=node('input');extra.type='number';extra.min='0';extra.step='1';extra.value='0';extra.setAttribute('aria-label','عدد الألوان الإضافية');extra.placeholder='عدد الألوان الإضافية (اختياري)';var hint=node('small','','القطعة تشمل 4 ألوان. كل لون إضافي بـ 2,000 د.ع');hint.style.cssText='display:block;color:#76533E;font:14px Tajawal;margin:8px 0';controls.appendChild(hint);controls.appendChild(extra);body.appendChild(controls);addButton(body,'أضف للسلة',function(b){var n=Math.max(0,parseInt(extra.value,10)||0),price=3500+n*2000;add('كيك الكلاصات — 4 ألوان مشمولة'+(n?' + '+n+' ألوان إضافية':''),price,1);b.textContent='✓ انضاف للسلة';refresh();setTimeout(function(){b.textContent='أضف للسلة';},1000);});});}
 function setupCandy(){var table=document.querySelector('#sec-candy .candy-table');if(!table||table.dataset.orderReady)return;table.dataset.orderReady='1';var head=table.querySelector('thead tr');if(head){var th=node('th','','الكمية والإضافة');head.appendChild(th);}Array.from(table.querySelectorAll('tbody tr')).forEach(function(row){var cells=row.querySelectorAll('td');if(cells.length!==3)return;var name=cells[0].textContent.trim(),pack=cells[1].textContent.trim(),price=digits(cells[2].textContent),td=node('td','bk-candy-cell'),qty=node('input');qty.type='number';qty.min='0';qty.step='1';qty.value='1';qty.setAttribute('aria-label','الكمية');var b=node('button','','أضف للسلة');b.type='button';b.onclick=function(){var n=Math.max(1,parseInt(qty.value,10)||1);add('كاندي بار — '+name+' ('+pack+')',price,n);b.textContent='✓ انضاف';refresh();setTimeout(function(){b.textContent='أضف للسلة';},900);};td.appendChild(qty);td.appendChild(b);row.appendChild(td);});}
 function init(){
@@ -1539,6 +1550,13 @@ body{background:#F7F2EA!important;color:#38251D!important}
 .christmas-glass-card .card-tags .tag{background:#f8e7d9;border:1px solid #d5a75e;color:#7b2734}
 .christmas-glass-stamp{position:absolute;left:12px;bottom:12px;background:#176b45;color:#fff;border:1px solid #e7b64c;border-radius:20px;padding:7px 12px;font-size:18px;box-shadow:0 3px 10px #0003}
 .christmas-glass-card .trendna-mark{background:#b51f36}
+</style>
+<style id="berrys-mini-donut-style">
+.christmas-donut-photo{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#f7eee1,#d8c2a9)!important;display:flex;align-items:center;justify-content:center}
+.donut-placeholder{font-size:112px;filter:drop-shadow(0 9px 8px #633b2b55)}
+.christmas-donut-card .trendna-mark{background:#b51f36}
+#sec-events .event-size-box{transition:background .18s,color .18s,transform .18s}
+#sec-events .event-size-box:focus{outline:2px solid #B8983A;outline-offset:2px}
 </style>
 </body>
 </html>
