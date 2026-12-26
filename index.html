@@ -1388,7 +1388,7 @@ function addButton(body,label,handler){var b=node('button','bk-add-one','أضف 
 function setupProductCards(){
  document.querySelectorAll('.section .card').forEach(function(card){
   if(card.closest('#sec-events'))return;
-  var body=card.querySelector('.card-body'),nameEl=body&&body.querySelector('.card-name');if(!body||!nameEl||body.dataset.orderReady)return;
+  var body=card.querySelector('.card-body'),nameEl=body&&body.querySelector('.card-name');if(!body||!nameEl||nameEl.textContent.trim()==='كيك الكلاصات'||body.dataset.orderReady)return;
   body.dataset.orderReady='1';var rows=Array.from(body.querySelectorAll('.price-row')).map(function(r){return{label:(r.querySelector('.price-label')||{}).textContent.trim(),price:digits((r.querySelector('.price-val')||{}).textContent)};}).filter(function(x){return x.price>0;});
   if(!rows.length)return;
   var tags=Array.from(body.querySelectorAll('.card-tags .tag')).map(function(t){return t.textContent.trim();}).filter(Boolean);
