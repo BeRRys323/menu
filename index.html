@@ -988,7 +988,7 @@ p,.hero-sub,.hero-pill,.nav-btn,.section-label,.price-label,.price-val,.tag,.fea
       </div>
       <div class="card-body">
         <div class="card-name">كوكيز الكرسمس</div>
-        <div class="card-tags"><span class="tag">كوكيز مزينة</span><span class="tag">كريمة وسبرنكلز</span></div>
+        <div class="card-tags"><span class="tag">كوكيز مزينة للكرسمس</span><span class="tag">مع كريمة وسبرنكلز</span></div>
         <div class="card-divider"></div>
         <div class="price-row"><span class="price-val">12,000 <span class="price-unit">دع</span></span><span class="price-label">6 قطع + 4 أكياس كريمة + سبرنكلز</span></div>
         <div class="price-row"><span class="price-val">15,000 <span class="price-unit">دع</span></span><span class="price-label">10 قطع + 4 أكياس كريمة + سبرنكلز</span></div>
@@ -1421,7 +1421,7 @@ function setupProductCards(){
   var body=card.querySelector('.card-body'),nameEl=body&&body.querySelector('.card-name');if(!body||!nameEl||body.dataset.orderReady)return;
   body.dataset.orderReady='1';var rows=Array.from(body.querySelectorAll('.price-row')).map(function(r){return{label:(r.querySelector('.price-label')||{}).textContent.trim(),price:digits((r.querySelector('.price-val')||{}).textContent)};}).filter(function(x){return x.price>0;});
   if(!rows.length)return;
-  var tags=Array.from(body.querySelectorAll('.card-tags .tag')).map(function(t){return t.textContent.trim();}).filter(Boolean);
+  var tags=card.closest('#sec-christmas')?[]:Array.from(body.querySelectorAll('.card-tags .tag')).map(function(t){return t.textContent.trim();}).filter(Boolean);
   var controls=node('div','bk-product-options'),size=node('select'),flavor=tags.length?node('select'):null;
   size.setAttribute('aria-label','اختيار الحجم والعدد');rows.forEach(function(v){var o=node('option','',v.label+' — '+money(v.price));o.value=String(v.price);size.appendChild(o);});
   if(flavor){flavor.setAttribute('aria-label','اختيار النكهة');var first=node('option','','اختار النكهة');first.value='';flavor.appendChild(first);tags.forEach(function(t){var o=node('option','',t);o.value=t;flavor.appendChild(o);});}
